@@ -163,38 +163,12 @@ It reads `spend_total_tokens` but does not depend on it; the pool reading via
 
 ## Running it
 
-Needs a jaato daemon listening on a socket, and the provider credential in
-[`pass`](https://www.passwordstore.org/):
-
-```bash
-pass insert jaato/openrouter/api-key
-```
-
-**Provider and credentials are configured in the profiles, not the environment**
-— this is the canonical jaato pattern and these profiles follow it:
-
-- the **provider** is declared per-profile and per `model_tiers` entry
-  (`provider: openrouter`), so a tier can cross providers without touching the
-  environment;
-- the **API key** is a `pass://` secret-URI knob under the profile's
-  `plugin_configs`, resolved by jaato's secret resolver at session start:
-
-```yaml
-plugin_configs:
-  openrouter:
-    api_key: "pass://jaato/openrouter/api-key"
-```
-
-Interpolating `${JAATO_OPENROUTER_API_KEY}` and exporting `JAATO_PROVIDER`
-works, but it is not the canonical form and it puts a live credential in a file
-on disk. With a secret URI the key has no representation in the workspace at
-all, so there is nothing to leak.
-
-The workspace `.env` therefore carries only genuinely environmental knobs:
+Needs a jaato daemon listening on a socket, and a workspace `.env`
+(git-ignored) supplying the provider credential:
 
 ```
+JAATO_OPENROUTER_API_KEY=sk-or-...
 JAATO_PROFILE_SET=cascade
-JAATO_PROVIDER_TRACE=1
 ```
 
 ```bash
@@ -207,6 +181,50 @@ CHAIN_MODE=capped CHAIN_CID=my-cid CHAIN_POOL=12000 python runners/chain_run.py
 
 `runners/*.json` are the captured results, including each run's daemon-log
 slice — kept as the evidence behind the tables above.
+
+## ⚠️ Providers and API keys — what works without jaato-premium
+
+**The provider always belongs in the profile, never in the environment.** These
+profiles declare it per-profile and per `model_tiers` entry:
+
+```yaml
+provider: openrouter
+model_tiers:
+  planner:  { model: anthropic/claude-opus-4,    provider: openrouter }
+  executor: { model: anthropic/claude-haiku-4.5, provider: openrouter }
+```
+
+That is what lets a single tier ladder span providers, and it is why no
+`JAATO_PROVIDER` variable appears anywhere here.
+
+**The API key is referenced from the profile too — but how you reference it
+depends on whether you have jaato-premium.**
+
+| | pattern | needs premium? |
+|---|---|---|
+| env-var interpolation | `api_key: "${JAATO_OPENROUTER_API_KEY}"` | **no** |
+| secret URI | `api_key: "pass://jaato/openrouter/api-key"` | **yes** |
+
+These PoCs use the **env-var** form deliberately, so they run against a public
+checkout of jaato with nothing else installed.
+
+`pass://` is the nicer pattern — the credential then has no representation in
+the workspace at all, so there is nothing to leak — but the resolver behind it
+ships in **jaato-premium**, which is a separate, private package. The public
+`jaato` repo contains only the consumer side of that seam
+(`_discover_secret_resolvers` looks for a `jaato.premium` entry point).
+
+**The failure mode if you use `pass://` without premium is quiet, so it is worth
+knowing.** An unregistered scheme does not raise. jaato logs a warning and then
+**uses the literal URI string as the value** — so `pass://jaato/openrouter/api-key`
+is sent to the provider *as the API key*, and you get an authentication error
+that says nothing about secret resolution. The profile validates clean and fails
+at connect, which is the same trap class as an unresolvable model id (see
+*Authoring traps* above).
+
+So: if you have premium, prefer `pass://`. If you are working from the public
+repos alone, use `${VAR}` referenced from the profile and keep the value in a
+git-ignored `.env`.
 
 ## Not included
 

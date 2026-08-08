@@ -42,7 +42,7 @@ plugins:
 
 plugin_configs:
   openrouter:
-    api_key: "pass://jaato/openrouter/api-key"
+    api_key: "${JAATO_OPENROUTER_API_KEY}"
     api_params:
       max_tokens: 512
   permission:

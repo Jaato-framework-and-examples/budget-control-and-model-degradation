@@ -163,13 +163,46 @@ It reads `spend_total_tokens` but does not depend on it; the pool reading via
 
 ## Running it
 
-Needs a jaato daemon on a socket, and a workspace `.env` (git-ignored here)
-with a provider key:
+Needs a jaato daemon listening on a socket, and the provider credential in
+[`pass`](https://www.passwordstore.org/):
+
+```bash
+pass insert jaato/openrouter/api-key
+```
+
+**Provider and credentials are configured in the profiles, not the environment**
+— this is the canonical jaato pattern and these profiles follow it:
+
+- the **provider** is declared per-profile and per `model_tiers` entry
+  (`provider: openrouter`), so a tier can cross providers without touching the
+  environment;
+- the **API key** is a `pass://` secret-URI knob under the profile's
+  `plugin_configs`, resolved by jaato's secret resolver at session start:
+
+```yaml
+plugin_configs:
+  openrouter:
+    api_key: "pass://jaato/openrouter/api-key"
+```
+
+Interpolating `${JAATO_OPENROUTER_API_KEY}` and exporting `JAATO_PROVIDER`
+works, but it is not the canonical form and it puts a live credential in a file
+on disk. With a secret URI the key has no representation in the workspace at
+all, so there is nothing to leak.
+
+The workspace `.env` therefore carries only genuinely environmental knobs:
 
 ```
-JAATO_OPENROUTER_API_KEY=...
-JAATO_PROVIDER=openrouter
 JAATO_PROFILE_SET=cascade
+JAATO_PROVIDER_TRACE=1
+```
+
+```bash
+# baseline: each stage on its own envelope, no cascade cap
+CHAIN_MODE=baseline python runners/chain_run.py
+
+# capped: same code, same profiles, plus a cascade pool
+CHAIN_MODE=capped CHAIN_CID=my-cid CHAIN_POOL=12000 python runners/chain_run.py
 ```
 
 `runners/*.json` are the captured results, including each run's daemon-log

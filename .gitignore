@@ -1,5 +1,7 @@
-# Live credentials — this workspace's .env carries a real provider API key.
-# Never commit it; the profiles reference ${JAATO_OPENROUTER_API_KEY} instead.
+# Workspace-local env knobs. No credentials live here — the API key is a
+# pass:// secret URI in the profiles — but .env stays untracked because its
+# contents are per-machine, and so that nobody reintroduces a key into a
+# tracked file.
 .env
 
 # Runtime artifacts written by the jaato daemon during runs. Not exercise

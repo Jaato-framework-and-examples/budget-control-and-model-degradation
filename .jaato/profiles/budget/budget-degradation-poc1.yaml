@@ -1,0 +1,58 @@
+name: budget-degradation-poc1
+description: >
+  PoC #1 — isolated agent run demonstrating budget-controlled brownout.
+  A 6-step task under a 4-turn budget: rung 1 (50% = turn 2) rebinds the
+  planner tier while the agent is ACTIVELY IN planner; rung 2 (100% =
+  turn 4) aborts before the task can finish. The run is designed NOT to
+  complete — incompletion is the evidence that abort fired.
+
+# WORKAROUND for a framework gate, not a design choice.  server/core.py:1917
+# rejects the session unless MODEL_NAME env or profile.model is set — and it
+# runs BEFORE ModelTierConfig.resolve() at core.py:2668, so model_tiers.initial
+# cannot satisfy it.  A profile declaring only model_tiers can never bootstrap.
+# Set IDENTICAL to the planner tier so that whichever of the two wins the
+# initial-model race, the run starts on opus-4 and the brownout measurement is
+# unaffected.  Remove once the gate consults model_tiers.
+model: anthropic/claude-opus-4
+provider: openrouter
+
+model_tiers:
+  planner:  { model: anthropic/claude-opus-4,    provider: openrouter }
+  executor: { model: anthropic/claude-haiku-4.5, provider: openrouter }
+  initial:  planner
+  fallback: executor
+
+budget_control:
+  limits:
+    turns: 4
+  degrade:
+    - at: 50%
+      model_tiers:
+        planner: { model: google/gemini-2.5-flash-lite, provider: openrouter }
+    - at: 100%
+      action: abort
+
+# MUST stay above budget_control.limits.turns. If max_turns were also 4 the
+# run would stop at turn 4 regardless of the budget and the abort would be
+# unattributable — budget abort would be indistinguishable from the turn cap.
+max_turns: 10
+
+suppress_base_instructions: true
+
+plugins:
+  # (preload) is load-bearing, not cosmetic: without it cli_based_tool is
+  # discovery-gated (deferred, absent from the model's initial schema), so
+  # the agent would spend turns calling list_tools/get_tool_schemas before
+  # step 1. Under a 4-turn budget the rungs would then fire during tool
+  # DISCOVERY rather than during the step sequence, and the demo would not
+  # be reproducible. Surfaced by `jaato-scaffold validate`.
+  - cli(preload)
+
+plugin_configs:
+  openrouter:
+    api_key: "${JAATO_OPENROUTER_API_KEY}"
+    api_params:
+      max_tokens: 512
+  permission:
+    policy:
+      defaultPolicy: allow

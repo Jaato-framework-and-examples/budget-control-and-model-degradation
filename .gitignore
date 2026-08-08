@@ -1,0 +1,16 @@
+# Live credentials — this workspace's .env carries a real provider API key.
+# Never commit it; the profiles reference ${JAATO_OPENROUTER_API_KEY} instead.
+.env
+
+# Runtime artifacts written by the jaato daemon during runs. Not exercise
+# source, embed absolute paths and per-run session state, and add nothing a
+# reader needs.
+.jaato/logs/
+.jaato/sessions/
+.jaato/.artifact_tracker.json
+
+# Stray shell-redirect output.
+/1
+
+__pycache__/
+*.pyc

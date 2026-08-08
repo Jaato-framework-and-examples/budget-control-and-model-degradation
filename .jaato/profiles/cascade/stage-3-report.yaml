@@ -1,0 +1,50 @@
+name: stage-3-report
+description: >
+  PoC #2 linear-chain stage 3 (report). Each stage is its own session with
+  its own budget envelope. NONE of these profiles mentions the cascade —
+  that is the point: stage 3 gets clamped by what stages 1-2 spent, via
+  min(profile, cascade_remaining) applied at spawn, without stage 3 ever
+  asking for it.
+
+# Same core.py:1917 workaround as PoC #1 — the bootstrap gate consults
+# MODEL_NAME/profile.model before ModelTierConfig.resolve(), so a
+# model_tiers-only profile cannot start. Identical to the planner tier so
+# it is inert (the loader warns 'model will be ignored').
+model: anthropic/claude-opus-4
+provider: openrouter
+
+model_tiers:
+  planner:  { model: anthropic/claude-opus-4,        provider: openrouter }
+  executor: { model: anthropic/claude-haiku-4.5,     provider: openrouter }
+  initial:  planner
+  fallback: executor
+
+budget_control:
+  # tokens, NOT usd: cost_usd resolves to None on every turn here (no
+  # pricing.json in workspace or home, and openrouter reports no cost), so
+  # the usd dimension would sit at 0 and no rung could ever fire.
+  # Measured: ~1700-3000 total_tokens per turn on this workload.
+  limits:
+    tokens: 9000
+  degrade:
+    - at: 50%
+      model_tiers:
+        planner: { model: google/gemini-2.5-flash-lite, provider: openrouter }
+    - at: 100%
+      action: abort
+
+max_turns: 10        # must exceed any turn-shaped ceiling; see PoC #1 trap 1
+
+suppress_base_instructions: true
+
+plugins:
+  - cli(preload)     # preload: discovery-gated tools would burn budget before step 1
+
+plugin_configs:
+  openrouter:
+    api_key: "${JAATO_OPENROUTER_API_KEY}"
+    api_params:
+      max_tokens: 512
+  permission:
+    policy:
+      defaultPolicy: allow

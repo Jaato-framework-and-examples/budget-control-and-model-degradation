@@ -1,0 +1,854 @@
+{
+  "mode": "capped-probe",
+  "cid": "poc2-probe-1",
+  "pool_tokens": 12000,
+  "pool_track": [
+    [
+      "declared",
+      {
+        "cascade_driver_id": "poc2-probe-1",
+        "declared": true,
+        "limits": {
+          "tokens": 12000
+        },
+        "remaining": {
+          "tokens": 12000.0
+        },
+        "usage_fraction": 0.0,
+        "pressure": "tokens 0%"
+      }
+    ],
+    [
+      "after-stage-1-survey",
+      {
+        "cascade_driver_id": "poc2-probe-1",
+        "declared": true,
+        "limits": {
+          "tokens": 12000
+        },
+        "remaining": {
+          "tokens": 2733.0
+        },
+        "usage_fraction": 0.77225,
+        "pressure": "tokens 77%"
+      }
+    ]
+  ],
+  "elapsed": 97.5,
+  "stages": [
+    {
+      "stage": "stage-1-survey",
+      "events": [
+        {
+          "t": 5.77,
+          "type": "EventType.SYSTEM_MESSAGE",
+          "payload": {
+            "type": "system.message",
+            "timestamp": "2026-08-07T17:40:11.653599+00:00",
+            "message": "Found OpenRouter API key (profile config)",
+            "style": "info"
+          }
+        },
+        {
+          "t": 5.8,
+          "type": "EventType.SYSTEM_MESSAGE",
+          "payload": {
+            "type": "system.message",
+            "timestamp": "2026-08-07T17:40:11.689879+00:00",
+            "message": "Connected to openrouter/anthropic/claude-opus-4",
+            "style": "info"
+          }
+        },
+        {
+          "t": 6.25,
+          "type": "EventType.SYSTEM_MESSAGE",
+          "payload": {
+            "type": "system.message",
+            "timestamp": "2026-08-07T17:40:12.133311+00:00",
+            "message": "Session created: chain-stage-1-survey (20260807_194005)",
+            "style": "info"
+          }
+        },
+        {
+          "t": 6.25,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:12.138528+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "user",
+            "text": "Begin now. Execute step 1.",
+            "mode": "write"
+          }
+        },
+        {
+          "t": 10.0,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:15.888687+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "model",
+            "text": "I'll execute step",
+            "mode": "write"
+          }
+        },
+        {
+          "t": 10.69,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:16.580195+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "model",
+            "text": " 1 now.",
+            "mode": "append"
+          }
+        },
+        {
+          "t": 21.27,
+          "type": "EventType.TURN_PROGRESS",
+          "payload": {
+            "type": "turn.progress",
+            "timestamp": "2026-08-07T17:40:27.157584+00:00",
+            "agent_id": "stage-1-survey",
+            "usage": {
+              "prompt_tokens": 2070,
+              "output_tokens": 73,
+              "total_tokens": 2143,
+              "cache_read_tokens": null,
+              "cache_creation_tokens": null,
+              "reasoning_tokens": null,
+              "thinking_tokens": null,
+              "cost_usd": null,
+              "spend_total_tokens": null
+            },
+            "context_limit": 0,
+            "percent_used": 5.547499999999999,
+            "tokens_remaining": 0,
+            "pending_tool_calls": 1
+          }
+        },
+        {
+          "t": 41.28,
+          "type": "EventType.TOOL_OUTPUT",
+          "payload": {
+            "type": "tool.output",
+            "timestamp": "2026-08-07T17:40:27.159942+00:00",
+            "agent_id": "stage-1-survey",
+            "call_id": "toolu_vrtx_01EiCWtJZi8WubN9P7yKjL4F",
+            "chunk": "survey-step-1"
+          }
+        },
+        {
+          "t": 41.28,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:27.160729+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "model",
+            "text": "Step 1 completed",
+            "mode": "write"
+          }
+        },
+        {
+          "t": 41.28,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:27.160993+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "model",
+            "text": " successfully. The command",
+            "mode": "append"
+          }
+        },
+        {
+          "t": 41.28,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:27.161247+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "model",
+            "text": " output shows \"survey-step-1",
+            "mode": "append"
+          }
+        },
+        {
+          "t": 41.28,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:27.161507+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "model",
+            "text": "\".",
+            "mode": "append"
+          }
+        },
+        {
+          "t": 41.28,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:27.162027+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "system",
+            "text": "[budget tokens 51%: degraded planner anthropic/claude-opus-4 -> google/gemini-2.5-flash-lite]",
+            "mode": "write"
+          }
+        },
+        {
+          "t": 41.28,
+          "type": "EventType.TURN_PROGRESS",
+          "payload": {
+            "type": "turn.progress",
+            "timestamp": "2026-08-07T17:40:37.162492+00:00",
+            "agent_id": "stage-1-survey",
+            "usage": {
+              "prompt_tokens": 2468,
+              "output_tokens": 21,
+              "total_tokens": 2489,
+              "cache_read_tokens": 1922,
+              "cache_creation_tokens": null,
+              "reasoning_tokens": null,
+              "thinking_tokens": null,
+              "cost_usd": null,
+              "spend_total_tokens": null
+            },
+            "context_limit": 0,
+            "percent_used": 5.5504999999999995,
+            "tokens_remaining": 0,
+            "pending_tool_calls": 0
+          }
+        },
+        {
+          "t": 41.28,
+          "type": "EventType.TURN_COMPLETED",
+          "payload": {
+            "type": "turn.completed",
+            "timestamp": "2026-08-07T17:40:37.163280+00:00",
+            "agent_id": "stage-1-survey",
+            "turn_number": 0,
+            "usage": {
+              "prompt_tokens": 2468,
+              "output_tokens": 21,
+              "total_tokens": 2489,
+              "cache_read_tokens": 1922,
+              "cache_creation_tokens": null,
+              "reasoning_tokens": null,
+              "thinking_tokens": null,
+              "cost_usd": null,
+              "spend_total_tokens": 4632
+            },
+            "duration_seconds": 6.585143,
+            "function_calls": [
+              {
+                "name": "cli_based_tool",
+                "start_time": "2026-08-07T19:40:17.160835",
+                "end_time": "2026-08-07T19:40:17.262715",
+                "duration_seconds": 0.10188
+              }
+            ],
+            "formatted_text": null,
+            "finish_reason": "stop"
+          }
+        },
+        {
+          "t": 52.15,
+          "type": "EventType.TURN_PROGRESS",
+          "payload": {
+            "type": "turn.progress",
+            "timestamp": "2026-08-07T17:40:58.036020+00:00",
+            "agent_id": "stage-1-survey",
+            "usage": {
+              "prompt_tokens": 1497,
+              "output_tokens": 16,
+              "total_tokens": 1513,
+              "cache_read_tokens": null,
+              "cache_creation_tokens": null,
+              "reasoning_tokens": null,
+              "thinking_tokens": null,
+              "cost_usd": null,
+              "spend_total_tokens": null
+            },
+            "context_limit": 0,
+            "percent_used": 5.5705,
+            "tokens_remaining": 0,
+            "pending_tool_calls": 1
+          }
+        },
+        {
+          "t": 72.16,
+          "type": "EventType.TOOL_OUTPUT",
+          "payload": {
+            "type": "tool.output",
+            "timestamp": "2026-08-07T17:40:58.038209+00:00",
+            "agent_id": "stage-1-survey",
+            "call_id": "tool_t_fd9c16f0_fXWPzJl0jbfQlBmOx29g",
+            "chunk": "survey-step-2"
+          }
+        },
+        {
+          "t": 72.16,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:58.038979+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "model",
+            "text": "Step",
+            "mode": "write"
+          }
+        },
+        {
+          "t": 72.16,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:40:58.039229+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "model",
+            "text": " 2 completed successfully. The command output shows \"survey-step-2\".",
+            "mode": "append"
+          }
+        },
+        {
+          "t": 72.16,
+          "type": "EventType.TURN_PROGRESS",
+          "payload": {
+            "type": "turn.progress",
+            "timestamp": "2026-08-07T17:41:08.039888+00:00",
+            "agent_id": "stage-1-survey",
+            "usage": {
+              "prompt_tokens": 1533,
+              "output_tokens": 17,
+              "total_tokens": 1550,
+              "cache_read_tokens": 1443,
+              "cache_creation_tokens": null,
+              "reasoning_tokens": null,
+              "thinking_tokens": null,
+              "cost_usd": null,
+              "spend_total_tokens": null
+            },
+            "context_limit": 0,
+            "percent_used": 5.5705,
+            "tokens_remaining": 0,
+            "pending_tool_calls": 0
+          }
+        },
+        {
+          "t": 72.16,
+          "type": "EventType.TURN_COMPLETED",
+          "payload": {
+            "type": "turn.completed",
+            "timestamp": "2026-08-07T17:41:08.041493+00:00",
+            "agent_id": "stage-1-survey",
+            "turn_number": 1,
+            "usage": {
+              "prompt_tokens": 1533,
+              "output_tokens": 17,
+              "total_tokens": 1550,
+              "cache_read_tokens": 1443,
+              "cache_creation_tokens": null,
+              "reasoning_tokens": null,
+              "thinking_tokens": null,
+              "cost_usd": null,
+              "spend_total_tokens": 3063
+            },
+            "duration_seconds": 5.243565,
+            "function_calls": [
+              {
+                "name": "cli_based_tool",
+                "start_time": "2026-08-07T19:40:48.037013",
+                "end_time": "2026-08-07T19:40:48.138059",
+                "duration_seconds": 0.101046
+              }
+            ],
+            "formatted_text": null,
+            "finish_reason": "stop"
+          }
+        },
+        {
+          "t": 75.34,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:41:21.229417+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "system",
+            "text": "[budget tokens 103%: abort]",
+            "mode": "write"
+          }
+        },
+        {
+          "t": 95.35,
+          "type": "EventType.TURN_PROGRESS",
+          "payload": {
+            "type": "turn.progress",
+            "timestamp": "2026-08-07T17:41:31.231103+00:00",
+            "agent_id": "stage-1-survey",
+            "usage": {
+              "prompt_tokens": 1556,
+              "output_tokens": 16,
+              "total_tokens": 1572,
+              "cache_read_tokens": 1422,
+              "cache_creation_tokens": null,
+              "reasoning_tokens": null,
+              "thinking_tokens": null,
+              "cost_usd": null,
+              "spend_total_tokens": null
+            },
+            "context_limit": 0,
+            "percent_used": 5.5905000000000005,
+            "tokens_remaining": 0,
+            "pending_tool_calls": 1
+          }
+        },
+        {
+          "t": 95.35,
+          "type": "EventType.AGENT_OUTPUT",
+          "payload": {
+            "type": "agent.output",
+            "timestamp": "2026-08-07T17:41:31.231956+00:00",
+            "agent_id": "stage-1-survey",
+            "source": "system",
+            "text": "[Generation cancelled (budget_exhausted (tokens 103%))]",
+            "mode": "write"
+          }
+        },
+        {
+          "t": 95.35,
+          "type": "EventType.TURN_COMPLETED",
+          "payload": {
+            "type": "turn.completed",
+            "timestamp": "2026-08-07T17:41:31.232396+00:00",
+            "agent_id": "stage-1-survey",
+            "turn_number": 2,
+            "usage": {
+              "prompt_tokens": 1556,
+              "output_tokens": 16,
+              "total_tokens": 1572,
+              "cache_read_tokens": 1422,
+              "cache_creation_tokens": null,
+              "reasoning_tokens": null,
+              "thinking_tokens": null,
+              "cost_usd": null,
+              "spend_total_tokens": 1572
+            },
+            "duration_seconds": 3.153875,
+            "function_calls": [],
+            "formatted_text": null,
+            "finish_reason": "tool_use"
+          }
+        },
+        {
+          "t": 95.36,
+          "type": "EventType.SYSTEM_MESSAGE",
+          "payload": {
+            "type": "system.message",
+            "timestamp": "2026-08-07T17:41:41.242208+00:00",
+            "message": "{\"cascade_driver_id\": \"poc2-probe-1\", \"declared\": true, \"limits\": {\"tokens\": 12000}, \"remaining\": {\"tokens\": 2733.0}, \"usage_fraction\": 0.77225, \"pressure\": \"tokens 77%\"}",
+            "style": ""
+          }
+        }
+      ],
+      "budget_notices": [
+        {
+          "t": 41.28,
+          "text": "[budget tokens 51%: degraded planner anthropic/claude-opus-4 -> google/gemini-2.5-flash-lite]"
+        },
+        {
+          "t": 75.34,
+          "text": "[budget tokens 103%: abort]"
+        },
+        {
+          "t": 95.35,
+          "text": "[Generation cancelled (budget_exhausted (tokens 103%))]"
+        }
+      ],
+      "refusals": [
+        "[Generation cancelled (budget_exhausted (tokens 103%))]"
+      ],
+      "turn_completed": [
+        {
+          "t": 41.28,
+          "turn_number": 0,
+          "duration_seconds": 6.585143,
+          "total_tokens": 2489,
+          "spend_total_tokens": 4632
+        },
+        {
+          "t": 72.16,
+          "turn_number": 1,
+          "duration_seconds": 5.243565,
+          "total_tokens": 1550,
+          "spend_total_tokens": 3063
+        },
+        {
+          "t": 95.35,
+          "turn_number": 2,
+          "duration_seconds": 3.153875,
+          "total_tokens": 1572,
+          "spend_total_tokens": 1572
+        }
+      ],
+      "progress_tokens": [
+        2143,
+        2489,
+        1513,
+        1550,
+        1572
+      ],
+      "tool_calls": 2,
+      "session_id": "20260807_194005",
+      "spawn_error": null
+    }
+  ],
+  "daemon_log": [
+    "2026-08-07 19:40:05,888 [INFO] server.ipc: IPC client connected: ipc_1 from unknown",
+    "2026-08-07 19:40:05,889 [INFO] server.ipc: Sending ConnectedEvent to ipc_1...",
+    "2026-08-07 19:40:05,889 [INFO] server.ipc: ConnectedEvent sent to ipc_1",
+    "2026-08-07 19:40:05,894 [INFO] server.session_manager: Client ipc_1 set presentation context (client_type=api)",
+    "2026-08-07 19:40:05,894 [INFO] server.session_manager: Client ipc_1 set working_dir=/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation",
+    "2026-08-07 19:40:05,894 [INFO] server.session_manager: Client ipc_1 set env_file=/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation/.env",
+    "2026-08-07 19:40:05,895 [INFO] server.session_manager: cascade budget declared for poc2-probe-1: limits={'tokens': 12000}",
+    "2026-08-07 19:40:06,000 [INFO] server.session_manager: Creating session for client ipc_1: env_file=/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation/.env",
+    "2026-08-07 19:40:06,000 [INFO] server.session_manager:   Client config: {'presentation': {'content_width': 76, 'content_height': None, 'supports_markdown': True, 'supports_tables': True, 'supports_code_blocks': True, 'supports_images': False, 'supports_rich_text': True, 'supports_unicode': True, 'supports_mermaid': False, 'supports_expandable_content': False, 'client_type': 'api', 'communication_style': None}, 'working_dir': '/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation', 'env_file': '/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation/.env'}",
+    "2026-08-07 19:40:06,009 [WARNING] shared.plugins.subagent.config: Profile 'stage-3-report' declares both 'model' and 'model_tiers'; 'model' will be ignored \u2014 the active model is selected per turn from 'model_tiers[<active_tier>]'.",
+    "2026-08-07 19:40:06,017 [WARNING] shared.plugins.subagent.config: Profile 'stage-1-survey' declares both 'model' and 'model_tiers'; 'model' will be ignored \u2014 the active model is selected per turn from 'model_tiers[<active_tier>]'.",
+    "2026-08-07 19:40:06,023 [WARNING] shared.plugins.subagent.config: Profile 'stage-2-analyse' declares both 'model' and 'model_tiers'; 'model' will be ignored \u2014 the active model is selected per turn from 'model_tiers[<active_tier>]'.",
+    "2026-08-07 19:40:06,023 [INFO] shared.plugins.subagent.config: Discovered 3 profile(s) from /home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation/.jaato/profiles/cascade: stage-3-report, stage-1-survey, stage-2-analyse",
+    "2026-08-07 19:40:06,024 [INFO] shared.plugins.subagent.config: Discovered 1 profile(s) from /home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation/.jaato/profiles: _base_b",
+    "2026-08-07 19:40:06,027 [INFO] shared.plugins.subagent.config: Discovered 6 profile(s) from /home/apanoia/.jaato/profiles: gen-references, editor-assistant, telemetry-inspector, repo-implementer, memory-advisor, lmstudio-coder",
+    "2026-08-07 19:40:06,058 [INFO] shared.plugins.subagent.config: Discovered 15 premium profile(s): skill-mod-code-002-retry, validator-tier1-universal, validator-tier3-pattern-compliance, analyst-codebase-documentation, skill-mod-code-015-hexagonal-base, skill-code-001-add-circuit-breaker-java-resilience4j, skill-mod-code-004-rate-limiter, skill-mod-code-003-timeout, skill-mod-code-001-circuit-breaker, skill-mod-code-017-persistence-systemapi, skill-mod-code-018-api-integration, skill-mod-code-020-compensation, validator-tier2-java-spring, skill-mod-code-019-api-public-exposure, skill-mod-code-016-persistence-jpa",
+    "2026-08-07 19:40:06,059 [INFO] server.session_manager:   Using profile: stage-1-survey",
+    "2026-08-07 19:40:06,059 [INFO] server.session_manager:   Using agent: stage-1-survey",
+    "2026-08-07 19:40:06,116 [INFO] shared.plugins.reliability.plugin: Loaded 0 tool states and 0 history records",
+    "2026-08-07 19:40:06,120 [INFO] server.runner_pool: PoolManager.acquire_slot: cascade reuse MISS \u2014 fresh slot pid=1542431 stamped cascade=poc2-probe-1",
+    "2026-08-07 19:40:06,120 [INFO] server.runner_spawn: spawn_session_runner: session 20260807_194005 served by pool slot pid=1542431 cascade=poc2-probe-1 (warm imports inherited; slot will self-confine to profile=(unconfined))",
+    "2026-08-07 19:40:06,123 [INFO] server.runner_spawn: runner spawned for session 20260807_194005: pid=1542431 profile=(none) log=/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation/.jaato/logs/runner-20260807_194005.log confined=False pool_served=True",
+    "2026-08-07 19:40:06,123 [INFO] server.runner_spawn: cascade poc2-probe-1 budget clamp for session 20260807_194005 -> tokens: profile=9000 cascade_remaining=12000.0 -> 9000",
+    "2026-08-07 19:40:06,127 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=1 client=138090269223312",
+    "2026-08-07 19:40:06,128 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.bootstrap id=1",
+    "2026-08-07 19:40:06,128 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.bootstrap id=1 tid=126933740150912",
+    "2026-08-07 19:40:06,131 INFO server.runner.session: runner-session bootstrap: applied 5 session env keys to os.environ (session_id=20260807_194005)",
+    "2026-08-07 19:40:06,131 INFO server.runner.session: runner-session bootstrap: envelope.profile_name empty; skipping AppArmor self-confine (unconfined session)",
+    "2026-08-07 19:40:06,200 INFO shared.plugins.reliability.plugin: Loaded 0 tool states and 0 history records",
+    "2026-08-07 19:40:06,204 INFO shared.plugins.ast_search.plugin: ASTSearchPlugin initialized (max_results=100, context_lines=2)",
+    "2026-08-07 19:40:06,527 [INFO] server.runner_template: TemplateManager: forked pool slot pid=1543085 (template pid=1542430)",
+    "2026-08-07 19:40:06,527 [INFO] server.runner_pool: PoolManager replenish: forked slot pid=1543085 (idle_count=2/2)",
+    "2026-08-07 19:40:06,527 INFO server.runner.template: runner template: forked slot pid=1543085 (warm imports inherited)",
+    "2026-08-07 19:40:06,528 INFO server.runner.slot: runner slot pid=1543085 ready (warm imports inherited from template); serving RPC on fd 3 \u2014 daemon will dispatch session.bootstrap",
+    "2026-08-07 19:40:06,623 INFO shared.plugins.mcp.plugin: [MCP] MCP plugin initializing",
+    "2026-08-07 19:40:06,623 WARNING shared.plugins.mcp.plugin: [MCP] No MCP servers configured",
+    "2026-08-07 19:40:06,624 INFO shared.plugins.mcp.plugin: [MCP] Initialization complete: 0 connected, 0 failed, 0 total tools",
+    "2026-08-07 19:40:06,629 INFO jaato_premium.session_ops.plugin: Session ops plugin initialized",
+    "2026-08-07 19:40:06,629 ERROR shared.plugins.registry: Plugin 'file_edit' initialize() failed: file_edit: cannot resolve backup base directory \u2014 no config_root set AND no operator override (plugin_config['backup_dir']) supplied.  The framework writes backups under <config_root>/sessions/<id>/backups/; set config_root in plugin config or ensure PluginRegistry.set_config_root has fired before expose_all (cf. PR-146).. Plugin will not be exposed.",
+    "Traceback (most recent call last):",
+    "  File \"/home/apanoia/Sources/Jaato-framework-and-examples/jaato/jaato-server/shared/plugins/registry.py\", line 1096, in expose_tool",
+    "    plugin.initialize(effective_config)",
+    "  File \"/home/apanoia/Sources/Jaato-framework-and-examples/jaato/jaato-server/shared/plugins/file_edit/plugin.py\", line 478, in initialize",
+    "    self._reinit_backup_manager()",
+    "  File \"/home/apanoia/Sources/Jaato-framework-and-examples/jaato/jaato-server/shared/plugins/file_edit/plugin.py\", line 550, in _reinit_backup_manager",
+    "    raise RuntimeError(",
+    "RuntimeError: file_edit: cannot resolve backup base directory \u2014 no config_root set AND no operator override (plugin_config['backup_dir']) supplied.  The framework writes backups under <config_root>/sessions/<id>/backups/; set config_root in plugin config or ensure PluginRegistry.set_config_root has fired before expose_all (cf. PR-146).",
+    "2026-08-07 19:40:06,632 INFO shared.plugins.filesystem_query.plugin: FilesystemQueryPlugin initialized (max_results=500, timeout=30s, workspace=/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation, allow_tmp=True)",
+    "2026-08-07 19:40:06,664 INFO shared.plugins.reliability.plugin: Reliability plugin initialized",
+    "2026-08-07 19:40:06,669 WARNING shared.plugins.subagent.config: Profile 'stage-3-report' declares both 'model' and 'model_tiers'; 'model' will be ignored \u2014 the active model is selected per turn from 'model_tiers[<active_tier>]'.",
+    "2026-08-07 19:40:06,673 WARNING shared.plugins.subagent.config: Profile 'stage-1-survey' declares both 'model' and 'model_tiers'; 'model' will be ignored \u2014 the active model is selected per turn from 'model_tiers[<active_tier>]'.",
+    "2026-08-07 19:40:06,676 WARNING shared.plugins.subagent.config: Profile 'stage-2-analyse' declares both 'model' and 'model_tiers'; 'model' will be ignored \u2014 the active model is selected per turn from 'model_tiers[<active_tier>]'.",
+    "2026-08-07 19:40:06,677 INFO shared.plugins.subagent.config: Discovered 3 profile(s) from /home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation/.jaato/profiles/cascade: stage-3-report, stage-1-survey, stage-2-analyse",
+    "2026-08-07 19:40:06,677 INFO shared.plugins.subagent.config: Discovered 1 profile(s) from /home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation/.jaato/profiles: _base_b",
+    "2026-08-07 19:40:06,678 INFO shared.plugins.subagent.config: Discovered 6 profile(s) from /home/apanoia/.jaato/profiles: gen-references, editor-assistant, telemetry-inspector, repo-implementer, memory-advisor, lmstudio-coder",
+    "2026-08-07 19:40:06,700 INFO shared.plugins.subagent.config: Discovered 15 premium profile(s): skill-mod-code-002-retry, validator-tier1-universal, validator-tier3-pattern-compliance, analyst-codebase-documentation, skill-mod-code-015-hexagonal-base, skill-code-001-add-circuit-breaker-java-resilience4j, skill-mod-code-004-rate-limiter, skill-mod-code-003-timeout, skill-mod-code-001-circuit-breaker, skill-mod-code-017-persistence-systemapi, skill-mod-code-018-api-integration, skill-mod-code-020-compensation, validator-tier2-java-spring, skill-mod-code-019-api-public-exposure, skill-mod-code-016-persistence-jpa",
+    "2026-08-07 19:40:08,791 INFO shared.plugins.subagent.plugin: Subagent plugin initialized with 25 profiles (connection: pending)",
+    "2026-08-07 19:40:08,795 INFO shared.plugins.reliability.plugin: Loaded 0 tool states and 0 history records",
+    "2026-08-07 19:40:08,802 INFO server.runner.session: runner-session bootstrap: configured 30 plugins runner-tier (session_id=20260807_194005 workspace=/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation)",
+    "2026-08-07 19:40:08,803 INFO shared.jaato_session: Budget control active: limits={'tokens': 9000}, 2 degrade rung(s)",
+    "2026-08-07 19:40:08,858 INFO server.runner.session: runner-session bootstrap: envelope.profile_name empty; skipping AppArmor //child transition callback install (runner is unconfined)",
+    "2026-08-07 19:40:08,858 INFO server.runner.session: runner-session bootstrap ready: session_id=20260807_194005 profile= model=anthropic/claude-opus-4 plugins=1",
+    "2026-08-07 19:40:08,859 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.bootstrap id=1",
+    "2026-08-07 19:40:08,859 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=1 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:08,859 [INFO] server.runner_spawn: runner session.bootstrap acknowledged for 20260807_194005: {'ok': True, 'ready': True, 'session_id': '20260807_194005'}",
+    "2026-08-07 19:40:08,860 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=2 client=138090269223312",
+    "2026-08-07 19:40:08,860 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_tool_schemas id=2",
+    "2026-08-07 19:40:08,860 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_tool_schemas id=2 tid=126933347071680",
+    "2026-08-07 19:40:08,861 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_tool_schemas id=2",
+    "2026-08-07 19:40:08,861 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=2 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:08,869 [INFO] shared.plugins.reliability.plugin: Loaded 0 tool states and 0 history records",
+    "2026-08-07 19:40:08,874 [INFO] shared.plugins.ast_search.plugin: ASTSearchPlugin initialized (max_results=100, context_lines=2)",
+    "2026-08-07 19:40:09,300 [INFO] shared.plugins.mcp.plugin: [MCP] MCP plugin initializing",
+    "2026-08-07 19:40:09,300 [WARNING] shared.plugins.mcp.plugin: [MCP] No MCP servers configured",
+    "2026-08-07 19:40:09,301 [INFO] shared.plugins.mcp.plugin: [MCP] Initialization complete: 0 connected, 0 failed, 0 total tools",
+    "2026-08-07 19:40:09,309 [INFO] jaato_premium.profile_manager.tools: Profile tools initialized: 1 profile dir(s)",
+    "2026-08-07 19:40:09,310 [INFO] jaato_premium.session_ops.plugin: Session ops plugin initialized",
+    "2026-08-07 19:40:09,311 [ERROR] shared.plugins.registry: Plugin 'file_edit' initialize() failed: file_edit: cannot resolve backup base directory \u2014 no config_root set AND no operator override (plugin_config['backup_dir']) supplied.  The framework writes backups under <config_root>/sessions/<id>/backups/; set config_root in plugin config or ensure PluginRegistry.set_config_root has fired before expose_all (cf. PR-146).. Plugin will not be exposed.",
+    "Traceback (most recent call last):",
+    "  File \"/home/apanoia/Sources/Jaato-framework-and-examples/jaato/jaato-server/shared/plugins/registry.py\", line 1096, in expose_tool",
+    "    plugin.initialize(effective_config)",
+    "  File \"/home/apanoia/Sources/Jaato-framework-and-examples/jaato/jaato-server/shared/plugins/file_edit/plugin.py\", line 478, in initialize",
+    "    self._reinit_backup_manager()",
+    "  File \"/home/apanoia/Sources/Jaato-framework-and-examples/jaato/jaato-server/shared/plugins/file_edit/plugin.py\", line 550, in _reinit_backup_manager",
+    "    raise RuntimeError(",
+    "RuntimeError: file_edit: cannot resolve backup base directory \u2014 no config_root set AND no operator override (plugin_config['backup_dir']) supplied.  The framework writes backups under <config_root>/sessions/<id>/backups/; set config_root in plugin config or ensure PluginRegistry.set_config_root has fired before expose_all (cf. PR-146).",
+    "2026-08-07 19:40:09,314 [INFO] shared.plugins.filesystem_query.plugin: FilesystemQueryPlugin initialized (max_results=500, timeout=30s, workspace=none, allow_tmp=True)",
+    "2026-08-07 19:40:09,354 [INFO] shared.plugins.reliability.plugin: Reliability plugin initialized",
+    "2026-08-07 19:40:09,358 [WARNING] shared.plugins.subagent.config: Profile 'tier-test' declares both 'model' and 'model_tiers'; 'model' will be ignored \u2014 the active model is selected per turn from 'model_tiers[<active_tier>]'.",
+    "2026-08-07 19:40:09,359 [INFO] shared.plugins.subagent.config: Discovered 1 profile(s) from /home/apanoia/Sources/Jaato-framework-and-examples/jaato/.jaato/profiles: tier-test",
+    "2026-08-07 19:40:09,360 [INFO] shared.plugins.subagent.config: Discovered 6 profile(s) from /home/apanoia/.jaato/profiles: gen-references, editor-assistant, telemetry-inspector, repo-implementer, memory-advisor, lmstudio-coder",
+    "2026-08-07 19:40:09,363 [INFO] shared.plugins.subagent.config: Discovered 15 premium profile(s): skill-mod-code-002-retry, validator-tier1-universal, validator-tier3-pattern-compliance, analyst-codebase-documentation, skill-mod-code-015-hexagonal-base, skill-code-001-add-circuit-breaker-java-resilience4j, skill-mod-code-004-rate-limiter, skill-mod-code-003-timeout, skill-mod-code-001-circuit-breaker, skill-mod-code-017-persistence-systemapi, skill-mod-code-018-api-integration, skill-mod-code-020-compensation, validator-tier2-java-spring, skill-mod-code-019-api-public-exposure, skill-mod-code-016-persistence-jpa",
+    "2026-08-07 19:40:11,549 [INFO] shared.plugins.subagent.plugin: Subagent plugin initialized with 22 profiles (connection: pending)",
+    "2026-08-07 19:40:11,558 [INFO] shared.plugins.reliability.plugin: Loaded 0 tool states and 0 history records",
+    "2026-08-07 19:40:11,569 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=3 client=138090269223312",
+    "2026-08-07 19:40:11,569 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.set_terminal_width id=3",
+    "2026-08-07 19:40:11,569 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.set_terminal_width id=3 tid=126933347071680",
+    "2026-08-07 19:40:11,569 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.set_terminal_width id=3",
+    "2026-08-07 19:40:11,570 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=3 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,677 [INFO] shared.plugins.gc: Loaded GC config from /home/apanoia/.jaato/gc.json: type=budget",
+    "2026-08-07 19:40:11,678 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=4 client=138090269223312",
+    "2026-08-07 19:40:11,678 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.snapshot_instruction_budget id=4",
+    "2026-08-07 19:40:11,678 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.snapshot_instruction_budget id=4 tid=126933347071680",
+    "2026-08-07 19:40:11,679 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.snapshot_instruction_budget id=4",
+    "2026-08-07 19:40:11,679 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=4 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,680 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=5 client=138090269223312",
+    "2026-08-07 19:40:11,681 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_tool_schemas id=5",
+    "2026-08-07 19:40:11,681 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_tool_schemas id=5 tid=126933347071680",
+    "2026-08-07 19:40:11,681 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_tool_schemas id=5",
+    "2026-08-07 19:40:11,681 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=5 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,684 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=6 client=138090269223312",
+    "2026-08-07 19:40:11,684 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_usage id=6",
+    "2026-08-07 19:40:11,685 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_usage id=6 tid=126933347071680",
+    "2026-08-07 19:40:11,685 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_usage id=6",
+    "2026-08-07 19:40:11,685 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=6 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,686 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=7 client=138090269223312",
+    "2026-08-07 19:40:11,686 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=7",
+    "2026-08-07 19:40:11,686 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=7 tid=126933347071680",
+    "2026-08-07 19:40:11,686 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=7",
+    "2026-08-07 19:40:11,687 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=7 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,688 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=8 client=138090269223312",
+    "2026-08-07 19:40:11,689 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_auth_info id=8",
+    "2026-08-07 19:40:11,689 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_auth_info id=8 tid=126933347071680",
+    "2026-08-07 19:40:11,689 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_auth_info id=8",
+    "2026-08-07 19:40:11,689 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=8 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,690 [INFO] server.session_manager: Server initialized successfully for session 20260807_194005",
+    "2026-08-07 19:40:11,691 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=9 client=138090269223312",
+    "2026-08-07 19:40:11,692 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.set_terminal_width id=9",
+    "2026-08-07 19:40:11,692 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.set_terminal_width id=9 tid=126933347071680",
+    "2026-08-07 19:40:11,692 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.set_terminal_width id=9",
+    "2026-08-07 19:40:11,692 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=9 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,693 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=10 client=138090269223312",
+    "2026-08-07 19:40:11,693 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.set_presentation_context id=10",
+    "2026-08-07 19:40:11,693 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.set_presentation_context id=10 tid=126933347071680",
+    "2026-08-07 19:40:11,693 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.set_presentation_context id=10",
+    "2026-08-07 19:40:11,694 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=10 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,698 [INFO] shared.plugins.reliability.plugin: Loaded 0 tool states and 0 history records",
+    "2026-08-07 19:40:11,700 [INFO] jaato_premium.reactors.engine: Reactor: 1 active rule(s) for session 20260807_194005 (1 home, 0 ws-fragments, 0 ws-single)",
+    "2026-08-07 19:40:11,701 [INFO] jaato_premium.session_reconnect.extension: session_reconnect: creating journal for session 20260807_194005 (user=None)",
+    "2026-08-07 19:40:11,701 [INFO] jaato_premium.session_reconnect.extension: session_reconnect: subscribed to 13 event types for session 20260807_194005",
+    "2026-08-07 19:40:11,731 [INFO] server.workspace_monitor: Workspace monitor started: /home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation (62 baseline files)",
+    "2026-08-07 19:40:11,731 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=11 client=138090269223312",
+    "2026-08-07 19:40:11,731 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_history id=11",
+    "2026-08-07 19:40:11,732 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_history id=11 tid=126933347071680",
+    "2026-08-07 19:40:11,732 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_history id=11",
+    "2026-08-07 19:40:11,732 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=11 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,733 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=12 client=138090269223312",
+    "2026-08-07 19:40:11,733 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.snapshot_conversation_budget id=12",
+    "2026-08-07 19:40:11,733 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.snapshot_conversation_budget id=12 tid=126933347071680",
+    "2026-08-07 19:40:11,733 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.snapshot_conversation_budget id=12",
+    "2026-08-07 19:40:11,734 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=12 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:11,741 [INFO] server.session_manager: Session created: 20260807_194005 (chain-stage-1-survey)",
+    "2026-08-07 19:40:12,029 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=13 client=138090269223312",
+    "2026-08-07 19:40:12,029 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_history id=13",
+    "2026-08-07 19:40:12,030 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_history id=13 tid=126933347071680",
+    "2026-08-07 19:40:12,030 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_history id=13",
+    "2026-08-07 19:40:12,030 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=13 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:12,131 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=14 client=138090269223312",
+    "2026-08-07 19:40:12,131 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_tool_schemas id=14",
+    "2026-08-07 19:40:12,132 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_tool_schemas id=14 tid=126933347071680",
+    "2026-08-07 19:40:12,132 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_tool_schemas id=14",
+    "2026-08-07 19:40:12,132 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=14 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:12,133 [INFO] server.command_router: Session 20260807_194005 created and context set",
+    "2026-08-07 19:40:12,141 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=15 client=138090269223312",
+    "2026-08-07 19:40:12,142 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.send_message id=15",
+    "2026-08-07 19:40:12,142 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=16 client=138090269223312",
+    "2026-08-07 19:40:12,142 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.send_message id=15 tid=126933347071680",
+    "2026-08-07 19:40:12,142 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_history id=16",
+    "2026-08-07 19:40:12,143 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_history id=16 tid=126933338678976",
+    "2026-08-07 19:40:12,143 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_history id=16",
+    "2026-08-07 19:40:12,144 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=16 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:12,144 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=17 client=138090269223312",
+    "2026-08-07 19:40:12,145 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.snapshot_conversation_budget id=17",
+    "2026-08-07 19:40:12,145 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.snapshot_conversation_budget id=17 tid=126933338678976",
+    "2026-08-07 19:40:12,145 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.snapshot_conversation_budget id=17",
+    "2026-08-07 19:40:12,145 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=17 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:12,897 INFO httpx: HTTP Request: GET https://openrouter.ai/api/v1/models \"HTTP/1.1 200 OK\"",
+    "2026-08-07 19:40:15,869 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions \"HTTP/1.1 200 OK\"",
+    "2026-08-07 19:40:17,163 INFO shared.plugins.cli.plugin: CLI_SUBPROCESS_ENV path=streaming shell=False cwd='/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation' home='/home/apanoia' user='apanoia' path_len=878 env_keys=62 cmd_preview='echo survey-step-1'",
+    "2026-08-07 19:40:17,263 INFO shared.jaato_session: MAYBE_STAMP_CONSUME pending=None \u2014 no retry queued",
+    "2026-08-07 19:40:19,255 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions \"HTTP/1.1 200 OK\"",
+    "2026-08-07 19:40:19,552 INFO shared.jaato_session: budget: degrading at 50% (tokens 51%) \u2014 rebound planner: anthropic/claude-opus-4 -> google/gemini-2.5-flash-lite",
+    "2026-08-07 19:40:19,552 INFO shared.jaato_session: budget: active tier 'planner' re-pointed at google/gemini-2.5-flash-lite",
+    "2026-08-07 19:40:19,555 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.send_message id=15",
+    "2026-08-07 19:40:27,158 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=18 client=138090269223312",
+    "2026-08-07 19:40:27,158 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=18",
+    "2026-08-07 19:40:27,158 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=18 tid=126933338678976",
+    "2026-08-07 19:40:27,158 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=18",
+    "2026-08-07 19:40:47,164 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=15 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,166 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=19 client=138090269223312",
+    "2026-08-07 19:40:47,166 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=20 client=138090269223312",
+    "2026-08-07 19:40:47,167 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=21 client=138090269223312",
+    "2026-08-07 19:40:47,167 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_history id=19",
+    "2026-08-07 19:40:47,167 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=18 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,167 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_history id=19 tid=126933347071680",
+    "2026-08-07 19:40:47,167 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=20",
+    "2026-08-07 19:40:47,167 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=22 client=138090269223312",
+    "2026-08-07 19:40:47,167 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_history id=19",
+    "2026-08-07 19:40:47,167 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=20 tid=126933338678976",
+    "2026-08-07 19:40:47,167 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=21",
+    "2026-08-07 19:40:47,168 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=20",
+    "2026-08-07 19:40:47,168 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=21 tid=126933347071680",
+    "2026-08-07 19:40:47,168 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_usage id=22",
+    "2026-08-07 19:40:47,168 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=21",
+    "2026-08-07 19:40:47,169 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_usage id=22 tid=126933338678976",
+    "2026-08-07 19:40:47,169 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_usage id=22",
+    "2026-08-07 19:40:47,168 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=19 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,169 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=23 client=138090269223312",
+    "2026-08-07 19:40:47,170 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.inject_prompt id=23",
+    "2026-08-07 19:40:47,170 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.inject_prompt id=23 tid=126933347071680",
+    "2026-08-07 19:40:47,170 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=20 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,170 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.inject_prompt id=23",
+    "2026-08-07 19:40:47,170 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=21 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,171 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=22 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,171 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=23 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,172 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=24 client=138090269223312",
+    "2026-08-07 19:40:47,173 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=24",
+    "2026-08-07 19:40:47,173 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=24 tid=126933338678976",
+    "2026-08-07 19:40:47,173 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=24",
+    "2026-08-07 19:40:47,173 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=25 client=138090269223312",
+    "2026-08-07 19:40:47,174 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.snapshot_conversation_budget id=25",
+    "2026-08-07 19:40:47,174 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.snapshot_conversation_budget id=25 tid=126933347071680",
+    "2026-08-07 19:40:47,175 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.snapshot_conversation_budget id=25",
+    "2026-08-07 19:40:47,176 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=24 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,177 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=26 client=138090269223312",
+    "2026-08-07 19:40:47,178 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_history id=26",
+    "2026-08-07 19:40:47,178 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_history id=26 tid=126933338678976",
+    "2026-08-07 19:40:47,178 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=25 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,178 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_history id=26",
+    "2026-08-07 19:40:47,179 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=26 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,181 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=27 client=138090269223312",
+    "2026-08-07 19:40:47,181 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.snapshot_conversation_budget id=27",
+    "2026-08-07 19:40:47,181 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.snapshot_conversation_budget id=27 tid=126933347071680",
+    "2026-08-07 19:40:47,182 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.snapshot_conversation_budget id=27",
+    "2026-08-07 19:40:47,183 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=28 client=138090269223312",
+    "2026-08-07 19:40:47,184 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.try_drain_pending_user id=28",
+    "2026-08-07 19:40:47,184 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.try_drain_pending_user id=28 tid=126933338678976",
+    "2026-08-07 19:40:47,184 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.try_drain_pending_user id=28",
+    "2026-08-07 19:40:47,184 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=27 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,185 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=28 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:40:47,189 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=29 client=138090269223312",
+    "2026-08-07 19:40:47,190 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.send_message id=29",
+    "2026-08-07 19:40:47,190 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.send_message id=29 tid=126933347071680",
+    "2026-08-07 19:40:48,013 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions \"HTTP/1.1 200 OK\"",
+    "2026-08-07 19:40:48,038 INFO shared.plugins.cli.plugin: CLI_SUBPROCESS_ENV path=streaming shell=False cwd='/home/apanoia/Sources/Jaato-framework-and-examples/budget_control_and_model_degradation' home='/home/apanoia' user='apanoia' path_len=878 env_keys=62 cmd_preview='echo survey-step-2'",
+    "2026-08-07 19:40:48,138 INFO shared.jaato_session: MAYBE_STAMP_CONSUME pending=None \u2014 no retry queued",
+    "2026-08-07 19:40:52,353 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions \"HTTP/1.1 200 OK\"",
+    "2026-08-07 19:40:52,436 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.send_message id=29",
+    "2026-08-07 19:40:58,036 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=30 client=138090269223312",
+    "2026-08-07 19:40:58,036 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=30",
+    "2026-08-07 19:40:58,037 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=30 tid=126933338678976",
+    "2026-08-07 19:40:58,037 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=30",
+    "2026-08-07 19:41:18,042 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=29 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,044 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=31 client=138090269223312",
+    "2026-08-07 19:41:18,044 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=32 client=138090269223312",
+    "2026-08-07 19:41:18,044 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_history id=31",
+    "2026-08-07 19:41:18,044 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=33 client=138090269223312",
+    "2026-08-07 19:41:18,045 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=32",
+    "2026-08-07 19:41:18,045 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=33",
+    "2026-08-07 19:41:18,045 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=30 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,045 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_history id=31 tid=126933347071680",
+    "2026-08-07 19:41:18,045 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=34 client=138090269223312",
+    "2026-08-07 19:41:18,045 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=32 tid=126933338678976",
+    "2026-08-07 19:41:18,045 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=33 tid=126933028038336",
+    "2026-08-07 19:41:18,046 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=31 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,046 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_history id=31",
+    "2026-08-07 19:41:18,046 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_usage id=34",
+    "2026-08-07 19:41:18,046 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=32",
+    "2026-08-07 19:41:18,046 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=33",
+    "2026-08-07 19:41:18,046 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_usage id=34 tid=126933347071680",
+    "2026-08-07 19:41:18,047 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_usage id=34",
+    "2026-08-07 19:41:18,047 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=32 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,047 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=33 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,047 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=35 client=138090269223312",
+    "2026-08-07 19:41:18,048 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.inject_prompt id=35",
+    "2026-08-07 19:41:18,048 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.inject_prompt id=35 tid=126933338678976",
+    "2026-08-07 19:41:18,048 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=34 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,048 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.inject_prompt id=35",
+    "2026-08-07 19:41:18,049 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=36 client=138090269223312",
+    "2026-08-07 19:41:18,050 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.snapshot_conversation_budget id=36",
+    "2026-08-07 19:41:18,050 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=37 client=138090269223312",
+    "2026-08-07 19:41:18,050 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.snapshot_conversation_budget id=36 tid=126933347071680",
+    "2026-08-07 19:41:18,051 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.snapshot_conversation_budget id=36",
+    "2026-08-07 19:41:18,051 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=37",
+    "2026-08-07 19:41:18,051 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=37 tid=126933338678976",
+    "2026-08-07 19:41:18,051 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=35 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,051 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=37",
+    "2026-08-07 19:41:18,052 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=36 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,053 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=37 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,055 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=38 client=138090269223312",
+    "2026-08-07 19:41:18,056 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_history id=38",
+    "2026-08-07 19:41:18,056 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_history id=38 tid=126933347071680",
+    "2026-08-07 19:41:18,057 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_history id=38",
+    "2026-08-07 19:41:18,058 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=38 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,060 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=39 client=138090269223312",
+    "2026-08-07 19:41:18,062 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.snapshot_conversation_budget id=39",
+    "2026-08-07 19:41:18,062 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.snapshot_conversation_budget id=39 tid=126933028038336",
+    "2026-08-07 19:41:18,063 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.snapshot_conversation_budget id=39",
+    "2026-08-07 19:41:18,064 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=40 client=138090269223312",
+    "2026-08-07 19:41:18,065 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.try_drain_pending_user id=40",
+    "2026-08-07 19:41:18,065 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=39 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,065 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.try_drain_pending_user id=40 tid=126933347071680",
+    "2026-08-07 19:41:18,065 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.try_drain_pending_user id=40",
+    "2026-08-07 19:41:18,066 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=40 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:18,075 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=41 client=138090269223312",
+    "2026-08-07 19:41:18,076 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.send_message id=41",
+    "2026-08-07 19:41:18,076 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.send_message id=41 tid=126933028038336",
+    "2026-08-07 19:41:21,187 INFO httpx: HTTP Request: POST https://openrouter.ai/api/v1/chat/completions \"HTTP/1.1 200 OK\"",
+    "2026-08-07 19:41:21,228 INFO shared.jaato_session: budget: terminal action 'abort' at 100% (tokens 103%)",
+    "2026-08-07 19:41:21,228 INFO shared.jaato_session: REQUEST_STOP_CT_CANCEL id=126933046494992 reason='budget_exhausted (tokens 103%)'",
+    "2026-08-07 19:41:21,231 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.send_message id=41",
+    "2026-08-07 19:41:41,233 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=41 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:41,234 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=42 client=138090269223312",
+    "2026-08-07 19:41:41,234 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=42",
+    "2026-08-07 19:41:41,235 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=42 tid=126933347071680",
+    "2026-08-07 19:41:41,235 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=42",
+    "2026-08-07 19:41:41,238 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=43 client=138090269223312",
+    "2026-08-07 19:41:41,238 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=43",
+    "2026-08-07 19:41:41,238 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=43 tid=126933028038336",
+    "2026-08-07 19:41:41,238 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=42 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:41,239 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=43",
+    "2026-08-07 19:41:41,239 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=44 client=138090269223312",
+    "2026-08-07 19:41:41,240 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_usage id=44",
+    "2026-08-07 19:41:41,240 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_usage id=44 tid=126933347071680",
+    "2026-08-07 19:41:41,240 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_usage id=44",
+    "2026-08-07 19:41:41,240 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=43 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:41,241 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=44 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:41,245 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=45 client=138090269223312",
+    "2026-08-07 19:41:41,246 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_context_limit id=45",
+    "2026-08-07 19:41:41,246 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_context_limit id=45 tid=126933028038336",
+    "2026-08-07 19:41:41,247 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_context_limit id=45",
+    "2026-08-07 19:41:41,247 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=45 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:41,253 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=46 client=138090269223312",
+    "2026-08-07 19:41:41,253 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.try_drain_pending_user id=46",
+    "2026-08-07 19:41:41,253 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.try_drain_pending_user id=46 tid=126933347071680",
+    "2026-08-07 19:41:41,253 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.try_drain_pending_user id=46",
+    "2026-08-07 19:41:41,254 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=46 in_flight_had=True client=138090269223312",
+    "2026-08-07 19:41:41,254 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon _in_flight SET id=47 client=138090269223312",
+    "2026-08-07 19:41:41,255 INFO server.runner.rpc: [RPC_DIAG] serve recv method=session.get_tool_schemas id=47",
+    "2026-08-07 19:41:41,255 INFO server.runner.rpc: [RPC_DIAG] _handle_request ENTER method=session.get_tool_schemas id=47 tid=126933028038336",
+    "2026-08-07 19:41:41,255 INFO server.runner.rpc: [RPC_DIAG] _handle_request EXIT method=session.get_tool_schemas id=47",
+    "2026-08-07 19:41:41,255 [INFO] server.runner_rpc_client: [RPC_DIAG] daemon read_loop RESPONSE id=47 in_flight_had=True client=138090269223312"
+  ]
+}

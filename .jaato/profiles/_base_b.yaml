@@ -1,0 +1,5 @@
+name: _base_b
+description: >
+  Base profile for the budget-control exercise workspace. Intentionally
+  minimal — the exercise profiles carry everything under test.
+plugins: []

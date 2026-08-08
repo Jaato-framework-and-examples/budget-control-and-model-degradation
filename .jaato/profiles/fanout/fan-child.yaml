@@ -1,0 +1,51 @@
+name: fan-child
+description: >
+  PoC #3 fan-out child. N of these run CONCURRENTLY under one cascade pool.
+  A single profile spawned N times (distinguished by session name) so that
+  changing N is a driver constant, not N more files to keep in sync.
+
+# core.py:1917 workaround, inert — identical to the planner tier.
+model: anthropic/claude-opus-4
+provider: openrouter
+
+model_tiers:
+  planner:  { model: anthropic/claude-opus-4,        provider: openrouter }
+  executor: { model: anthropic/claude-haiku-4.5,     provider: openrouter }
+  initial:  planner
+  fallback: executor
+
+budget_control:
+  # DELIBERATELY GENEROUS, and this is the load-bearing design decision of the
+  # whole exercise. A child spends ~9300 tokens over its task. At a 25000 limit
+  # its own 50% rung sits at 12500 — comfortably above anything it will reach
+  # alone. So a child's own ladder CANNOT fire during this run.
+  #
+  # That is what makes claim 3 provable: any brownout a child exhibits must
+  # have come from the CASCADE push, because its own budget could not have
+  # produced one. Without this separation a degraded child would be
+  # ambiguous — self-inflicted or pushed — and the mid-flight push would be
+  # indistinguishable from the per-session behaviour PoC #1 already showed.
+  limits:
+    tokens: 25000
+  degrade:
+    - at: 50%
+      model_tiers:
+        planner: { model: google/gemini-2.5-flash-lite, provider: openrouter }
+    - at: 100%
+      action: abort
+
+max_turns: 20          # must not be the thing that stops a child
+
+suppress_base_instructions: true
+
+plugins:
+  - cli(preload)
+
+plugin_configs:
+  openrouter:
+    api_key: "${JAATO_OPENROUTER_API_KEY}"
+    api_params:
+      max_tokens: 512
+  permission:
+    policy:
+      defaultPolicy: allow

@@ -63,6 +63,112 @@ Stage 2 aborted at 132% of its *clamped* 2773, not its profile's 9000. So the
 shortening is `min(profile, cascade_remaining)` acting, not stage variance —
 demonstrated rather than asserted.
 
+> **⚠️ Superseded — the stage-2 clamp no longer describes current behaviour.**
+> Measured against jaato `f2de8012`; superseded by `cb62d3c9`.
+>
+> Under `cb62d3c9` a spawn that carries a `budget_control` — from a profile or
+> an inline spec — is a delegation *with its own books*: it runs with exactly
+> what it declared, is never clamped to the parent's remainder, never depletes
+> the pot, and is never degraded when the pot crosses a rung. Only a spawn
+> carrying **no** `budget_control` draws on the parent's remainder.
+>
+> Stage 2 declares `tokens: 9000`, so today it would run with 9000 rather than
+> being clamped to 2773. **The rest of PoC #2 stands**: the pool depletion and
+> the stage-3 refusal both still hold, because they concern children drawing on
+> the pot. One headline number is superseded, not the result.
+>
+> PoC #3 below exercises the current rule directly, including both populations
+> side by side in one cascade.
+
+### PoC 3 — concurrent fan-out under one cascade pool (`runners/fanout_run.py`)
+
+N children spawned **concurrently** against one pool. This is the case a
+sequential chain cannot test: its stages are never running when another's spend
+lands, so nothing ever has to be degraded *in flight*.
+
+**Four claims.**
+
+**1. Atomicity — conditional, and the qualifier is the point.** Under concurrent
+spawn every child is clamped to `min(profile, cascade_remaining)` at the moment
+it starts — and since nothing has been spent yet, they all legitimately receive
+the *entire* pool as their individual ceiling. Spawn-time clamping therefore
+*cannot* bound a fan-out; the aggregate ceiling rests entirely on degrading
+children mid-flight. Measured both ways:
+
+| | pool | outcome |
+|---|---|---|
+| push working | 15000 | held at exactly 15000 consumed |
+| push broken (earlier build) | 15000 | **307% of cap**, no ceiling at all |
+
+A best-effort push means one failed delivery leaves that child unbounded. There
+is no floor under it.
+
+**2. Bounded overshoot — held 6/6, unaveraged.**
+
+```
+run       Np  pooled spend  overshoot   bound   margin  held
+run6       3        23682       8682   29211     5529   YES
+run7       3        23739       8739   29223     5484   YES
+rep2       3        23712       8712   29232     5520   YES
+rep3       3        23727       8727   29226     5499   YES
+n5         5        23673       8673   38685    15012   YES
+claim4b    2        21385       6385   26948     5563   YES
+```
+
+The N=3 overshoot spread is **57 tokens (0.66%)** across four runs — a mechanism
+merely getting away with it does not repeat that tightly.
+
+**The bound is what to promise, not what to expect.** Overshoot does *not* scale
+with N: 8673 at N=5 versus ~8700 at N=3, against a bound that scales to 38685.
+Total pooled spend is ~23700 in every configuration — at N=3 each child does two
+turns, at N=5 each does one. A fixed pot is consumed by roughly the same total
+work however many children share it. The pot is exhausted mid-*wave*, and what
+escapes is that wave's remainder: `(N − k) × one_turn`, where k is how many
+children finished before the crossing. At N=5, 15000 is reached ~3.17 children
+in, predicting `1.83 × 4735 = 8665` — **measured 8673**.
+
+**3. Mid-flight push.** A running child is degraded rather than keeping its
+spawn-time ceiling. Brownout and abort both land, cumulatively and in ladder
+order:
+
+```
+budget[cascade-pushed]: degrading at 50% — planner: opus-4 -> haiku-4.5
+budget[cascade-pushed]: degrading at 75% — planner: haiku-4.5 -> flash-lite
+budget[cascade-pushed]: terminal action 'abort' at 100%
+```
+
+The 75% rung rebinds **from what the 50% rung set**. One rung shows a push
+lands; two show they compose.
+
+**Pushes are delayed, not lost.** A crossing that finds a child mid-turn does
+not ack — the rung latches and applies at that child's next turn boundary. Six
+consecutive runs, same signature, zero rungs lost. That delay *is* the overshoot
+the bound accounts for. The probability a crossing finds *every* child busy
+rises with N: at N=5 not one push acked promptly.
+
+**4. Separate budgets.** A spawn carrying a `budget_control` is a delegation
+*with its own books*; one carrying none draws on the pot. Both populations in
+**one cascade at the same moment**, differing only in that block:
+
+```
+pooled   x2  spend=21385  cascade-pushed=4  refused=0
+budgeted x2  spend=44456  cascade-pushed=0  refused=0
+pool consumed = 15000.0 exactly
+
+t=131.8  BOTH pooled:   [cascade-pushed] degraded opus-4 -> haiku-4.5
+t=253.6  BOTH pooled:   budget_exhausted (cascade-pushed)   <- killed by the POT
+t=256.6  budgeted-2:    [self-enforced] degraded opus-4 -> flash-lite
+t=498.9  BOTH budgeted: [self-enforced] abort               <- own books, 245s later
+```
+
+The budgeted pair kept working for four minutes after the pot was exhausted and
+both pooled children had been stopped.
+
+> **The pot is not a cap on total family spend.** Total spend across that
+> cascade was **65841 against a 15000 pot** — correct behaviour, because
+> budgeted children are outside it. `cascade_budget_get` now returns a `covers`
+> field saying so on the reply.
+
 ## What the validation caught
 
 Five framework defects, **none** caught by a green test suite, all caught by
@@ -160,6 +266,57 @@ Three details in it encode bugs hit while building it, and are load-bearing:
 
 It reads `spend_total_tokens` but does not depend on it; the pool reading via
 `cascade_budget_get` is authoritative.
+
+## What the validation caught in the fan-out
+
+PoC #3 found five further defects, all of which required *concurrency* to
+surface — the sequential chain of PoC #2 could not have produced any of them:
+
+1. **Duplicate session ids under concurrent creation.** Ids were a
+   second-resolution timestamp, and the collision check sat ~336 lines and a
+   full runner spawn before the insert that would make it true — a ~7.3s
+   check-then-act window. Three simultaneous spawns all received the same id.
+   Sub-second entropy would *not* have fixed it: with that window they collide
+   even when spawns are seconds apart.
+2. **The degrade push froze the whole daemon.** It ran inline while holding the
+   global `SessionManager` lock, doing N serial blocking RPCs — so it timed out
+   *and* starved event delivery for every session on the daemon. One bug, two
+   symptoms that looked unrelated.
+3. **The push RPC never worked.** One wrong word in the dispatch (`env.params`
+   for `env.args`). Every session-side unit test passed throughout, because
+   none crossed the RPC boundary.
+4. **The brownout ladder ran backwards.** Latching was per-*tracker*; two
+   trackers watch the same ladder at different rates, and under concurrent
+   spawn the pool crosses first. A child pushed down to flash-lite then applied
+   its own lower rung and rebound *up* to a 10×-pricier model, precisely when
+   the pot was most exhausted. Fixed by making "at most once, in ladder order"
+   a property of the ladder rather than of whichever tracker noticed.
+5. **Cascade degrade notices never reached any client.** Both client-facing
+   channels are turn-scoped; a pushed rung can arrive between turns, when
+   writing to either reaches nobody.
+
+## Notes on method
+
+Three habits did the work here, and each was earned by getting it wrong first.
+
+**Run a control.** The uncapped baseline exists so that a shortened stage is
+attributable to the cap rather than to variance. It also absorbed five harness
+bugs before they could be mistaken for framework defects.
+
+**Distrust your own instrument.** Every one of those bugs produced a
+*confident wrong number*, not an error: an `isinstance` guard that silently
+never fired against object payloads, timestamp arithmetic that dropped the
+minutes, an over-broad predicate that matched a brownout notice and corrupted
+the run, a subscription leak that made one stage report 310% of a limit that
+aborts at 100%. A budget ceiling gives a hard upper bound on any spend figure —
+a row exceeding it is a measurement fault by construction. Prefer the system's
+own authoritative verdict over a client-side reconstruction.
+
+**Never report success from absence of evidence.** A zero-turn stage reports
+`NO TURNS - cause unrecorded`, not "completed". A bound that holds because the
+run ended early is not evidence. Neither is a green claim whose mechanism never
+engaged — which is why this repo distinguishes *conditional* results from
+demonstrated ones.
 
 ## Running it
 

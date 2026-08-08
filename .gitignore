@@ -17,3 +17,7 @@
 
 __pycache__/
 *.pyc
+
+# Delegation briefs and other working notes: work product, not PoC material,
+# and not a publishing decision made by default.
+handoff/

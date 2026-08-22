@@ -295,6 +295,37 @@ surface — the sequential chain of PoC #2 could not have produced any of them:
    channels are turn-scoped; a pushed rung can arrive between turns, when
    writing to either reaches nobody.
 
+## No jaato-premium dependency
+
+These exercises run against a **public checkout of jaato** with nothing else
+installed. That is enforced, not asserted:
+
+```bash
+python runners/check_no_premium.py
+```
+
+It fails the build on four things, each of which looks like an ordinary jaato
+feature from the outside and none of which fails loudly on its own:
+
+| check | why it matters |
+|---|---|
+| no `pass://` secret URIs | the resolver is a `jaato.premium` entry point; without it jaato warns and passes the **literal URI through as the credential** |
+| no reactor rules | the reactor engine ships under `jaato_premium.reactors` |
+| only public plugins | a premium-only plugin makes the exercise unrunnable publicly |
+| drivers import only `jaato_sdk` | `jaato_premium` is a private package |
+
+Two of these were walked into by accident while building this repo. The
+`pass://` one reached a published commit and had to be corrected. A README
+sentence promising "no premium dependency" would have prevented neither —
+which is the whole argument for the checker.
+
+Every `IPCClient` call the drivers make (`connect`, `subscribe`,
+`create_session`, `send_message`, `cascade_budget_set` / `get` / `clear`)
+resolves to `jaato_sdk.client.ipc`. The cascade machinery demonstrated here —
+spawn-time clamping, pool depletion, the mid-flight push, exhaustion refusal,
+separate budgets — is daemon and session machinery, reachable from a plain IPC
+client.
+
 ## Notes on method
 
 Three habits did the work here, and each was earned by getting it wrong first.
